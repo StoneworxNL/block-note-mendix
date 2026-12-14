@@ -21,6 +21,8 @@ export interface BlockNoteProps {
     saveCaption?: DynamicValue<string>;
     isEditable: boolean;
     themeEnum: string;
+    /** "auto" (or undefined) inherits the page direction; "ltr"/"rtl" force one. */
+    textDirection?: string;
     className?: string;
     style?: CSSProperties;
     tabIndex?: number;
@@ -82,6 +84,7 @@ export function BlockNoteWrapper({
     saveCaption,
     isEditable,
     themeEnum,
+    textDirection,
     className,
     style,
     tabIndex
@@ -216,13 +219,19 @@ export function BlockNoteWrapper({
 
     const rootClassName = classNames("blocknote-mendix-wrapper", "blocknote-mx-" + themeEnum, className);
 
+    // BlockNote 0.58 places its menus, drag handle and table handles from the
+    // editor's inherited direction (a dir attribute or CSS direction), so
+    // setting dir on our own root is all a right-to-left editor needs. "auto"
+    // leaves the attribute off, so the page's own direction still applies.
+    const dir = textDirection === "ltr" || textDirection === "rtl" ? textDirection : undefined;
+
     if (load.state === "unreadable" || editor === "unreadable") {
         // Deliberately renders neither the editor nor the save toolbar. Falling
         // back to an empty document would look like recovery, but the next Save
         // would then overwrite content that is still sitting intact in the
         // attribute and can be repaired.
         return (
-            <div className={rootClassName} style={style} tabIndex={tabIndex}>
+            <div className={rootClassName} style={style} tabIndex={tabIndex} dir={dir}>
                 <div className="blocknote-load-error" role="alert">
                     This content could not be opened. It has been left unchanged so that it can be recovered.
                 </div>
@@ -232,7 +241,7 @@ export function BlockNoteWrapper({
 
     if (editor === undefined) {
         return (
-            <div className={rootClassName} style={style} tabIndex={tabIndex}>
+            <div className={rootClassName} style={style} tabIndex={tabIndex} dir={dir}>
                 <div className="blocknote-loading">Loading content...</div>
             </div>
         );
@@ -240,7 +249,7 @@ export function BlockNoteWrapper({
 
     // Renders the editor instance.
     return (
-        <div className={rootClassName} style={style} tabIndex={tabIndex}>
+        <div className={rootClassName} style={style} tabIndex={tabIndex} dir={dir}>
             {canEdit && (
                 <BlockNoteSaveToolbar
                     caption={saveCaption && saveCaption.value ? saveCaption.value : "Save"}

@@ -15,7 +15,8 @@ export function BlockNote({
     saveAction,
     saveCaption,
     isEditable,
-    themeEnum
+    themeEnum,
+    textDirection
 }: BlockNoteContainerProps): ReactElement {
     return (
         <BlockNoteWrapper
@@ -24,6 +25,7 @@ export function BlockNote({
             saveCaption={saveCaption}
             isEditable={isEditable}
             themeEnum={themeEnum}
+            textDirection={textDirection}
             className={className}
             style={style}
             tabIndex={tabIndex}

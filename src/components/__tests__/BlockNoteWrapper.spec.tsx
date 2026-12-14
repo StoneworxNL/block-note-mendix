@@ -637,6 +637,18 @@ describe("BlockNoteWrapper", () => {
             expect(screen.getByTestId("editor")).toHaveAttribute("data-theme", "dark");
         });
 
+        it("sets dir on the root for a forced text direction", () => {
+            const { container } = renderWrapper(attribute(storedJson("stored")), { textDirection: "rtl" });
+
+            expect(container.firstElementChild).toHaveAttribute("dir", "rtl");
+        });
+
+        it("leaves dir off on Auto, so the page direction is inherited", () => {
+            const { container } = renderWrapper(attribute(storedJson("stored")), { textDirection: "auto" });
+
+            expect(container.firstElementChild).not.toHaveAttribute("dir");
+        });
+
         it("uses the configured save caption", () => {
             renderWrapper(attribute(storedJson("stored")), {
                 saveCaption: { value: "Store", status: "available" }
