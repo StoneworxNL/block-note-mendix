@@ -77,10 +77,16 @@
     "immutable": "^5.1.9",
     "form-data@>=4": "^4.0.6",
     "shell-quote": "^1.12.0",
-    "node-forge": "^1.4.3",
+    "node-forge": "^1.4.5",
     "brace-expansion@<2": "^1.1.22",
     "brace-expansion@>=5": "^5.0.13",
     "handlebars": "^4.7.10",
-    "source-map-js": "^1.2.2"
+    "source-map-js": "^1.2.2",
+    "cross-spawn@<7": "^6.0.10",
+    "cross-spawn@>=7": "^7.1.2",
+    "terser@>=5": "^5.51.4",
+    "ws@<7": "^6.2.8",
+    "ws@>=7 <8": "^7.5.15",
+    "ws@>=8": "^8.23.2"
   }
 }
