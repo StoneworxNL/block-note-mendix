@@ -7,7 +7,13 @@ import { BlockNotePreviewProps } from "../typings/BlockNoteProps";
 // place and align the widget on a page.
 const PLACEHOLDER_LINE_WIDTHS = ["68%", "84%", "45%"];
 
-export function preview({ isEditable, saveCaption, themeEnum, class: className }: BlockNotePreviewProps): ReactElement {
+export function preview({
+    isEditable,
+    saveCaption,
+    themeEnum,
+    textDirection,
+    class: className
+}: BlockNotePreviewProps): ReactElement {
     const isDark = themeEnum === "dark";
     const foreground = isDark ? "#cfcfcf" : "#3f3f3f";
     const muted = isDark ? "#4a4a4a" : "#d8d8d8";
@@ -15,6 +21,7 @@ export function preview({ isEditable, saveCaption, themeEnum, class: className }
     return (
         <div
             className={`blocknote-mendix-wrapper blocknote-mx-${themeEnum} ${className ?? ""}`}
+            dir={textDirection === "rtl" || textDirection === "ltr" ? textDirection : undefined}
             style={{
                 padding: 12,
                 minHeight: 120,

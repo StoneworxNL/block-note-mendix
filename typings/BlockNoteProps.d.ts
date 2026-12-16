@@ -8,6 +8,8 @@ import { CSSProperties } from "react";
 
 export type ThemeEnumEnum = "light" | "dark";
 
+export type TextDirectionEnum = "auto" | "ltr" | "rtl";
+
 export interface BlockNoteContainerProps {
     name: string;
     class: string;
@@ -18,6 +20,7 @@ export interface BlockNoteContainerProps {
     saveAction?: ActionValue;
     saveCaption?: DynamicValue<string>;
     themeEnum: ThemeEnumEnum;
+    textDirection: TextDirectionEnum;
 }
 
 export interface BlockNotePreviewProps {
@@ -36,4 +39,5 @@ export interface BlockNotePreviewProps {
     saveAction: {} | null;
     saveCaption: string;
     themeEnum: ThemeEnumEnum;
+    textDirection: TextDirectionEnum;
 }

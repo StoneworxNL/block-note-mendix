@@ -49,7 +49,17 @@
                     <enumerationValue key="dark">Dark</enumerationValue>
                 </enumerationValues>
             </property>
-            
+
+            <property key="textDirection" type="enumeration" defaultValue="auto">
+                <caption>Text direction</caption>
+                <description>Writing direction of the editor. Auto follows the page (its dir attribute or CSS direction). Choose Right to left for Arabic, Hebrew, Persian or Urdu: menus, the drag handle and table handles then open on the correct side.</description>
+                <enumerationValues>
+                    <enumerationValue key="auto">Auto (follow the page)</enumerationValue>
+                    <enumerationValue key="ltr">Left to right</enumerationValue>
+                    <enumerationValue key="rtl">Right to left</enumerationValue>
+                </enumerationValues>
+            </property>
+
         </propertyGroup>
     </properties>
 </widget>

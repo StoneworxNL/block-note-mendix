@@ -39,6 +39,13 @@ From [BlockNote (Github README), ](https://github.com/TypeCellOS/BlockNote)we ca
 
 *   Editable and View-only modes;
 
+*   Right-to-left writing (Arabic, Hebrew, Persian, Urdu): set **Text direction** to *Right to left*, or leave it on
+    *Auto* to follow the page's own direction. Menus, the drag handle and table handles open on the correct side;
+
+*   Paste from Word, Excel and Google Sheets, keeping tables, lists and formatting;
+
+*   Accessible lists and indentation: screen readers hear list position and Tab / Shift+Tab nesting;
+
 *   Resizable/responsive;
 
 *   Option to preload and save content (JSON);
